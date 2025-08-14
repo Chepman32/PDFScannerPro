@@ -33,7 +33,15 @@
 		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>This app uses your location only if needed for geotagging documents you choose to scan.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We need camera access to scan your documents.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need photo library access to save exported images.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need photo library access to import images for scanning.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Microphone access is optional and only used for video with audio if enabled.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
@@ -48,5 +56,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>UIAppFonts</key>
+	<array/>
 </dict>
 </plist>
