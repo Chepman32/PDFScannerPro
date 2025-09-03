@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Alert } from 'react-native';
 import RNFS from 'react-native-fs';
 import ImageResizer from 'react-native-image-resizer';
@@ -9,7 +9,6 @@ import {
   Camera,
   useCameraDevices,
   useCameraPermission,
-  runAsync,
 } from 'react-native-vision-camera';
 import { useIsFocused } from '@react-navigation/native';
 
@@ -33,6 +32,7 @@ export default function ScannerScreen() {
   const addDocument = useDocumentsStore((s) => s.addDocument);
 
   const onCapture = useCallback(async () => {
+    const addDoc = useDocumentsStore.getState().addDocument;
     try {
       if (!cameraRef?.current) return;
       const photo = await cameraRef.current.takePhoto({
@@ -50,7 +50,7 @@ export default function ScannerScreen() {
       // navigation.navigate('Editor' as never, { imagePath: dest } as never);
       const pdfPath = `${appDirs.pdfs}/${id}.pdf`;
       await createPdfFromJpg(dest, pdfPath);
-      addDocument({ id, title: `Scan ${new Date().toLocaleString()}`, createdAt: Date.now(), thumbnailPath: thumb.path, pageCount: 1, pdfPath });
+      addDoc({ id, title: `Scan ${new Date().toLocaleString()}`, createdAt: Date.now(), thumbnailPath: thumb.path, pageCount: 1, pdfPath });
       Alert.alert('Saved', 'Document added to Library');
     } catch (e) {
       Alert.alert('Capture failed', String(e));

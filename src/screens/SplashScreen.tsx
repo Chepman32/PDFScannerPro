@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
+import { View, Text, StyleSheet, Animated } from 'react-native';
 import { colors } from '../theme/designSystem';
 import { useNavigation } from '@react-navigation/native';
 import { useAppStore } from '../store/useAppStore';

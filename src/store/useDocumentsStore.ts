@@ -19,7 +19,7 @@ type DocumentsState = {
 };
 
 export const useDocumentsStore = create<DocumentsState>()(
-  devtools((set, get) => ({
+  devtools((set) => ({
     documents: [],
     addDocument: (doc) =>
       set((s) => {
